@@ -1,12 +1,12 @@
+using Microsoft.AspNetCore.Identity;
+
 namespace SmallBusinessOrganizer.Data.Entities;
 
-public class User : BaseEntity
+public class User : IdentityUser<int>
 {
-    public string Email { get; set; } = string.Empty;
-    public string PasswordHash { get; set; } = string.Empty;
     public string FullName { get; set; } = string.Empty;
-    public UserRole Role { get; set; } = UserRole.Viewer;
     public bool IsActive { get; set; } = true;
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
     public ICollection<StockMovement> StockMovements { get; set; } = new List<StockMovement>();
 }
