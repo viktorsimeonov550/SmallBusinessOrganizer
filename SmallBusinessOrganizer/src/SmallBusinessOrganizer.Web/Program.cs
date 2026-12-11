@@ -6,10 +6,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
-// Connection string is read from user-secrets or environment in real use (never committed).
-// The default below is a local development database only.
+// The connection string comes from appsettings / user-secrets / environment variables.
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
-    ?? "Server=(localdb)\\MSSQLLocalDB;Database=SmallBusinessOrganizer;Trusted_Connection=True;TrustServerCertificate=True";
+    ?? throw new InvalidOperationException("Липсва ConnectionStrings:DefaultConnection.");
 builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(connectionString));
 
 var app = builder.Build();
