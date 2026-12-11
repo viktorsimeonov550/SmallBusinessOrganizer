@@ -1,5 +1,9 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using SmallBusinessOrganizer.Data;
+using SmallBusinessOrganizer.Data.Entities;
+using SmallBusinessOrganizer.Services;
+using SmallBusinessOrganizer.Web.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,7 +15,25 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
     ?? throw new InvalidOperationException("Липсва ConnectionStrings:DefaultConnection.");
 builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(connectionString));
 
+builder.Services
+    .AddIdentity<User, IdentityRole<int>>(options =>
+    {
+        options.User.RequireUniqueEmail = true;
+        options.Password.RequiredLength = 8;
+        options.Password.RequireNonAlphanumeric = false;
+        options.Lockout.MaxFailedAccessAttempts = 5;
+        options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
+    })
+    .AddEntityFrameworkStores<ApplicationDbContext>()
+    .AddErrorDescriber<BulgarianIdentityErrorDescriber>()
+    .AddClaimsPrincipalFactory<AppClaimsPrincipalFactory>()
+    .AddDefaultTokenProviders();
+
+builder.Services.AddBusinessServices();
+
 var app = builder.Build();
+
+await DataSeeder.SeedAsync(app.Services, app.Configuration, app.Logger);
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
