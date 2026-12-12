@@ -1,62 +1,82 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    string Active(string name) => controller == name ? "is-active" : "";
+    var name = User.DisplayName();
+}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bg">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - SmallBusinessOrganizer.Web</title>
-    <script type="importmap"></script>
+    <title>@ViewData["Title"] · Колетия</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%23f97316'/><path d='M19 9l-7-4-7 4 7 4 7-4zM5 9v6l7 4 7-4V9' fill='none' stroke='white' stroke-width='1.8'/></svg>" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/SmallBusinessOrganizer.Web.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">SmallBusinessOrganizer.Web</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
-                    <ul class="navbar-nav">
-                        @if (User.Identity?.IsAuthenticated == true)
-                        {
-                            <li class="nav-item"><span class="navbar-text me-2">@(User.FindFirst("FullName")?.Value ?? User.Identity.Name)</span></li>
-                            <li class="nav-item">
-                                <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
-                                    <button type="submit" class="btn btn-link nav-link text-dark">Изход</button>
-                                </form>
-                            </li>
-                        }
-                        else
-                        {
-                            <li class="nav-item"><a class="nav-link text-dark" asp-area="" asp-controller="Account" asp-action="Login">Вход</a></li>
-                        }
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
+    @if (User.Identity?.IsAuthenticated != true)
+    {
+        <main class="container py-5">
             @RenderBody()
         </main>
-    </div>
+    }
+    else
+    {
+        <div class="shell">
+            <aside class="sidebar" aria-label="Главно меню">
+                <a class="brand" asp-controller="Home" asp-action="Index">
+                    <span class="brand__logo">@Ui.Icon("box")</span>
+                    <span>
+                        <span class="brand__name d-block">Колетия</span>
+                        <span class="brand__tag">Склад · Каталог</span>
+                    </span>
+                </a>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - SmallBusinessOrganizer.Web - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                <nav class="nav-scroll">
+                    <div class="nav-group">
+                        <div class="nav-group__title">Каталог</div>
+                        <a class="nav-link-s @Active("Products")" asp-controller="Products" asp-action="Index">@Ui.Icon("box") Артикули</a>
+                        <a class="nav-link-s @Active("Categories")" asp-controller="Categories" asp-action="Index">@Ui.Icon("tag") Категории</a>
+                        <a class="nav-link-s @Active("Warehouses")" asp-controller="Warehouses" asp-action="Index">@Ui.Icon("warehouse") Складове</a>
+                    </div>
+                </nav>
+            </aside>
+
+            <div class="main">
+                <header class="topbar">
+                    <button class="btn-s btn-s--icon menu-toggle" type="button" data-toggle-nav aria-label="Меню">@Ui.Icon("menu")</button>
+                    <div class="topbar__right">
+                        <div class="dropdown">
+                            <div class="user-chip" data-bs-toggle="dropdown" aria-expanded="false" role="button" tabindex="0">
+                                <span class="avatar avatar--brand">@Ui.Initials(name)</span>
+                                <span class="user-chip__text">
+                                    <span class="user-chip__name d-block">@name</span>
+                                    <span class="user-chip__role">@User.RoleName()</span>
+                                </span>
+                                @Ui.Icon("chevron", "text-muted")
+                            </div>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li class="px-3 py-2 small text-muted">@User.Identity?.Name</li>
+                                <li><hr class="dropdown-divider" /></li>
+                                <li>
+                                    <form asp-controller="Account" asp-action="Logout" method="post">
+                                        <button class="dropdown-item text-danger" type="submit">@Ui.Icon("logout") Изход</button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </header>
+
+                <main class="content">
+                    @RenderBody()
+                </main>
+            </div>
         </div>
-    </footer>
+    }
+
+    <partial name="_Toasts" />
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
