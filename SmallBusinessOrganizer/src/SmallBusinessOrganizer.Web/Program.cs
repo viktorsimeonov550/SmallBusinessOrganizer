@@ -42,6 +42,9 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.LogoutPath = "/Account/Logout";
 });
 
+builder.Services.AddAuthorization(options =>
+    options.AddPolicy(Policies.CatalogEdit, p => p.RequireRole(Roles.Admin, Roles.Manager)));
+
 builder.Services.AddBusinessServices();
 
 var app = builder.Build();

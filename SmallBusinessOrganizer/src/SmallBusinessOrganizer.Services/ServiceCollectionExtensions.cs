@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using SmallBusinessOrganizer.Data.Repositories;
+using SmallBusinessOrganizer.Services.Products;
 
 namespace SmallBusinessOrganizer.Services;
 
@@ -9,6 +10,7 @@ public static class ServiceCollectionExtensions
     public static IServiceCollection AddBusinessServices(this IServiceCollection services)
     {
         services.AddScoped(typeof(IRepository<>), typeof(EfRepository<>));
+        services.AddScoped<IProductService, ProductService>();
         return services;
     }
 }
