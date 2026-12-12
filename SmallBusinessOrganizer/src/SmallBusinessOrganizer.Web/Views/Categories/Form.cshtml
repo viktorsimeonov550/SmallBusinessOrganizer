@@ -1,0 +1,41 @@
+@model CategoryFormViewModel
+@{
+    var isNew = Model.Id == null;
+    ViewData["Title"] = isNew ? "Нова категория" : "Редакция на категория";
+    var colors = new[] { "#f97316", "#ef4444", "#e11d48", "#d946ef", "#8b5cf6", "#6366f1", "#0284c7", "#06b6d4", "#14b8a6", "#16a34a", "#84cc16", "#d97706", "#64748b" };
+    if (!colors.Contains(Model.Color, StringComparer.OrdinalIgnoreCase)) colors = colors.Append(Model.Color).ToArray();
+}
+<div class="page-head">
+    <div>
+        <div class="crumbs"><a asp-action="Index">Категории</a> @Ui.Icon("chevron") @(isNew ? "Нова" : Model.Name)</div>
+        <h1>@ViewData["Title"]</h1>
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-7 col-xl-6">
+        <form class="card-s" asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@Model.Id" method="post" novalidate>
+            <div class="card-s__body">
+                <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+                <div class="mb-4">
+                    <label class="form-label" asp-for="Name"></label>
+                    <input class="form-control" asp-for="Name" placeholder="напр. Опаковки" autofocus />
+                    <span asp-validation-for="Name"></span>
+                </div>
+                <label class="form-label">Цвят</label>
+                <div class="color-swatches">
+                    @foreach (var (c, i) in colors.Select((c, i) => (c, i)))
+                    {
+                        <input type="radio" name="Color" id="c@(i)" value="@c" checked="@(string.Equals(c, Model.Color, StringComparison.OrdinalIgnoreCase))" />
+                        <label for="c@(i)" style="--c:@c" title="@c">@Ui.Icon("check")</label>
+                    }
+                </div>
+                <span asp-validation-for="Color"></span>
+            </div>
+            <div class="card-s__foot d-flex gap-2 justify-content-end">
+                <a class="btn-s btn-s--ghost" asp-action="Index">Отказ</a>
+                <button class="btn-s btn-s--primary" type="submit">@Ui.Icon("check") @(isNew ? "Създай" : "Запази")</button>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

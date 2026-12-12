@@ -413,3 +413,16 @@ textarea.form-control { height: auto; min-height: 96px; padding-top: 10px; }
 .crumbs a { color: var(--muted); }
 .crumbs a:hover { color: var(--brand-dark); }
 .crumbs .icon { width: 13px; height: 13px; }
+
+/* ---------- Categories ---------- */
+.color-swatches { display: flex; gap: 10px; flex-wrap: wrap; }
+.color-swatches input { position: absolute; opacity: 0; pointer-events: none; }
+.color-swatches label { width: 38px; height: 38px; border-radius: 12px; background: var(--c); cursor: pointer; display: grid; place-items: center; color: #fff; transition: transform .25s var(--ease-spring), box-shadow .25s; }
+.color-swatches label .icon { opacity: 0; transform: scale(.4); transition: all .3s var(--ease-spring); }
+.color-swatches label:hover { transform: translateY(-2px) scale(1.06); }
+.color-swatches input:checked + label { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--c); }
+.color-swatches input:checked + label .icon { opacity: 1; transform: none; }
+.cat-card { overflow: hidden; }
+.cat-card::after { content: ""; position: absolute; right: -40px; bottom: -40px; width: 140px; height: 140px; border-radius: 50%; background: var(--c); opacity: .09; transition: transform .6s var(--ease); }
+.cat-card:hover::after { transform: scale(1.6); }
+.cat-card__icon { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: #fff; background: var(--c); box-shadow: 0 10px 20px -10px var(--c); }

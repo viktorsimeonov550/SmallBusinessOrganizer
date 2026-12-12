@@ -18,6 +18,12 @@
       document.body.classList.remove("nav-open");
   });
 
+  /* ---------- Confirm before destructive actions ---------- */
+  document.addEventListener("submit", (e) => {
+    const message = e.target.dataset.confirm;
+    if (message && !window.confirm(message)) e.preventDefault();
+  });
+
   /* ---------- Toasts ---------- */
   $$(".toast-s").forEach((t) => {
     const close = () => { t.classList.add("is-leaving"); setTimeout(() => t.remove(), 400); };
