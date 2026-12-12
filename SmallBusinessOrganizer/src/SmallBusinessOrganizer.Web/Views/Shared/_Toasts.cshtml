@@ -1,0 +1,24 @@
+@{
+    var ok = TempData["Toast.Success"] as string;
+    var err = TempData["Toast.Error"] as string;
+}
+<div class="toasts" aria-live="polite">
+    @if (!string.IsNullOrEmpty(ok))
+    {
+        <div class="toast-s" role="status">
+            <span class="toast-s__icon">@Ui.Icon("check")</span>
+            <div class="toast-s__text">@ok</div>
+            <button class="toast-s__close" type="button" aria-label="Затвори">@Ui.Icon("x")</button>
+            <span class="toast-s__bar"></span>
+        </div>
+    }
+    @if (!string.IsNullOrEmpty(err))
+    {
+        <div class="toast-s toast-s--error" role="alert">
+            <span class="toast-s__icon">@Ui.Icon("alert")</span>
+            <div class="toast-s__text">@err</div>
+            <button class="toast-s__close" type="button" aria-label="Затвори">@Ui.Icon("x")</button>
+            <span class="toast-s__bar"></span>
+        </div>
+    }
+</div>

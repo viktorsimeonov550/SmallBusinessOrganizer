@@ -255,3 +255,46 @@ textarea.form-control { height: auto; min-height: 96px; padding-top: 10px; }
 }
 .pager a:hover { border-color: var(--brand-2); color: var(--brand-dark); transform: translateY(-1px); }
 .pager .is-active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+/* ==========================================================================
+   Badges
+   ========================================================================== */
+.badge-s {
+  display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; white-space: nowrap;
+  color: var(--tone); background: var(--tone-soft);
+}
+.badge-s i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 18%, transparent); }
+.badge-s--info { --tone: var(--info); --tone-soft: var(--info-soft); }
+.badge-s--violet { --tone: var(--violet); --tone-soft: var(--violet-soft); }
+.badge-s--amber { --tone: var(--amber); --tone-soft: var(--amber-soft); }
+.badge-s--orange { --tone: var(--brand-dark); --tone-soft: var(--brand-soft); }
+.badge-s--green { --tone: var(--green); --tone-soft: var(--green-soft); }
+.badge-s--red { --tone: var(--red); --tone-soft: var(--red-soft); }
+.badge-s--gray { --tone: var(--muted); --tone-soft: var(--line-2); }
+.badge-s--orange i, .badge-s--amber i { animation: blink 1.8s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: .35; } }
+
+.pulse-dot { position: relative; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--red); }
+.pulse-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: pulse-ring 1.8s var(--ease) infinite; }
+@keyframes pulse-ring { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(3); opacity: 0; } }
+
+/* ==========================================================================
+   Toasts
+   ========================================================================== */
+.toasts { position: fixed; right: 24px; bottom: 24px; z-index: 2100; display: flex; flex-direction: column; gap: 10px; width: min(380px, calc(100vw - 48px)); }
+.toast-s {
+  display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; overflow: hidden; position: relative;
+  background: var(--ink); color: #fff; box-shadow: var(--shadow-lg);
+  animation: toast-in .55s var(--ease-spring);
+}
+.toast-s.is-leaving { animation: toast-out .4s var(--ease) forwards; }
+.toast-s__icon { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; flex: none; background: var(--green); }
+.toast-s--error .toast-s__icon { background: var(--red); }
+.toast-s__text { font-size: 14px; line-height: 1.45; padding-top: 4px; flex: 1; }
+.toast-s__close { background: none; border: 0; color: #94a3b8; padding: 2px; cursor: pointer; }
+.toast-s__bar { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--green); animation: toast-timer 5s linear forwards; }
+.toast-s--error .toast-s__bar { background: var(--red); animation-duration: 8s; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(20px) scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes toast-out { to { opacity: 0; transform: translateX(40px); } }
+@keyframes toast-timer { from { width: 100%; } to { width: 0; } }
