@@ -1,0 +1,68 @@
+@model ProductIndexViewModel
+@{
+    ViewData["Title"] = "Артикули";
+}
+<div class="page-head">
+    <div>
+        <div class="crumbs"><a asp-controller="Home" asp-action="Index">Начало</a> @Ui.Icon("chevron") Каталог</div>
+        <h1>Артикули</h1>
+        <p>@Model.Items.Count артикула</p>
+    </div>
+</div>
+
+<div class="filters">
+    <div class="chips">
+        <a class="chip @(Model.CategoryId == null ? "is-active" : "")" asp-action="Index" asp-route-search="@Model.Search">Всички</a>
+        @foreach (var c in Model.Categories)
+        {
+            <a class="chip @(c.Selected ? "is-active" : "")" asp-action="Index" asp-route-categoryId="@c.Value" asp-route-search="@Model.Search">@c.Text</a>
+        }
+    </div>
+    <form class="search-box" method="get" asp-action="Index">
+        @Ui.Icon("search")
+        <input name="search" value="@Model.Search" placeholder="Име или код…" aria-label="Търсене по име или код" />
+        @if (Model.CategoryId != null) { <input type="hidden" name="categoryId" value="@Model.CategoryId" /> }
+    </form>
+</div>
+
+<div class="card-s">
+    @if (Model.Items.Count == 0)
+    {
+        <div class="empty">
+            <div class="empty__art">@Ui.Icon("box")</div>
+            <h3>Няма намерени артикули</h3>
+            <p>Опитайте с друго търсене или изчистете филтрите.</p>
+            <a class="btn-s" asp-action="Index">@Ui.Icon("refresh") Изчисти филтрите</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table class="table-s">
+                <thead>
+                    <tr><th>Артикул</th><th>Категория</th><th class="num">Цена</th><th class="num">Мин. количество</th><th>Статус</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model.Items)
+                    {
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+                                    <span class="product-thumb" style="--c:@p.CategoryColor">@Ui.Short(p.Sku)</span>
+                                    <div>
+                                        <div class="cell-main">@p.Name</div>
+                                        <div class="cell-sub mono">@p.Sku</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="cat-dot" style="--c:@p.CategoryColor"></span>@p.Category</td>
+                            <td class="num">@Ui.Money(p.UnitPrice)</td>
+                            <td class="num">@p.MinStockLevel @p.Unit</td>
+                            <td>@(p.IsActive ? Ui.Badge("Активен", "green") : Ui.Badge("Неактивен", "gray"))</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
