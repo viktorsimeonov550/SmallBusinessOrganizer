@@ -1,0 +1,55 @@
+@model SmallBusinessOrganizer.Data.Entities.Product
+@{
+    var p = Model;
+    ViewData["Title"] = p.Name;
+    var color = p.Category?.Color ?? "#f97316";
+}
+<div class="page-head">
+    <div class="d-flex align-items-center gap-3">
+        <span class="product-thumb" style="--c:@color;width:60px;height:60px;font-size:17px;border-radius:16px">@Ui.Short(p.Sku)</span>
+        <div>
+            <div class="crumbs"><a asp-action="Index">Артикули</a> @Ui.Icon("chevron") <span class="mono">@p.Sku</span></div>
+            <h1>@p.Name</h1>
+            <div class="d-flex gap-2 mt-2 flex-wrap">
+                <span class="badge-s badge-s--gray" style="--tone:@color"><i></i>@p.Category?.Name</span>
+                @(p.IsActive ? Ui.Badge("Активен", "green") : Ui.Badge("Неактивен", "gray"))
+            </div>
+        </div>
+    </div>
+    @if (User.CanEditCatalog())
+    {
+        <div class="page-head__actions"><a class="btn-s btn-s--primary" asp-action="Edit" asp-route-id="@p.Id">@Ui.Icon("edit") Редакция</a></div>
+    }
+</div>
+
+<div class="row">
+    <div class="col-lg-7">
+        <div class="card-s">
+            <div class="card-s__head"><h2>Информация</h2></div>
+            <div class="card-s__body">
+                <dl class="kv">
+                    <dt>Код (SKU)</dt><dd class="mono">@p.Sku</dd>
+                    <dt>Категория</dt><dd>@p.Category?.Name</dd>
+                    <dt>Мерна единица</dt><dd>@p.Unit</dd>
+                    <dt>Продажна цена</dt><dd>@Ui.Money(p.UnitPrice)</dd>
+                    <dt>Минимално количество</dt><dd>@p.MinStockLevel</dd>
+                    <dt>Тегло</dt><dd>@Ui.Number(p.WeightKg) кг</dd>
+                    <dt>Добавен на</dt><dd>@Ui.Date(p.CreatedAt)</dd>
+                </dl>
+                @if (!string.IsNullOrWhiteSpace(p.Description))
+                {
+                    <hr />
+                    <p class="mb-0 text-muted">@p.Description</p>
+                }
+            </div>
+            @if (User.CanEditCatalog())
+            {
+                <div class="card-s__foot text-end">
+                    <form asp-action="Delete" asp-route-id="@p.Id" method="post" data-confirm="Да изтрием ли артикула „@p.Name“? Това е възможно само ако не се използва.">
+                        <button class="btn-s btn-s--sm btn-s--danger" type="submit">@Ui.Icon("trash") Изтрий</button>
+                    </form>
+                </div>
+            }
+        </div>
+    </div>
+</div>

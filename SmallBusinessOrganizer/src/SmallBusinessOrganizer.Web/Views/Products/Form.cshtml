@@ -1,0 +1,88 @@
+@model ProductFormViewModel
+@{
+    var isNew = Model.Id == null;
+    ViewData["Title"] = isNew ? "Нов артикул" : "Редакция на артикул";
+}
+<div class="page-head">
+    <div>
+        <div class="crumbs"><a asp-action="Index">Артикули</a> @Ui.Icon("chevron") @(isNew ? "Нов" : Model.Sku)</div>
+        <h1>@ViewData["Title"]</h1>
+        <p>@(isNew ? "Добавете нов артикул в каталога." : "Променете данните на артикула.")</p>
+    </div>
+</div>
+
+<form asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@Model.Id" method="post" novalidate>
+    <div class="row g-3">
+        <div class="col-xl-8">
+            <div class="card-s">
+                <div class="card-s__head"><h2>Основни данни</h2></div>
+                <div class="card-s__body">
+                    <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label" asp-for="Sku"></label>
+                            <input class="form-control mono text-uppercase" asp-for="Sku" placeholder="EL-001" />
+                            <span asp-validation-for="Sku"></span>
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label" asp-for="Name"></label>
+                            <input class="form-control" asp-for="Name" placeholder="напр. Безжична мишка" />
+                            <span asp-validation-for="Name"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" asp-for="CategoryId"></label>
+                            <select class="form-select" asp-for="CategoryId" asp-items="Model.Categories">
+                                <option value="0">— изберете —</option>
+                            </select>
+                            <span asp-validation-for="CategoryId"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" asp-for="Unit"></label>
+                            <input class="form-control" asp-for="Unit" list="units" />
+                            <datalist id="units"><option value="бр."></option><option value="кг"></option><option value="м"></option><option value="л"></option><option value="кутия"></option><option value="пакет"></option></datalist>
+                            <span asp-validation-for="Unit"></span>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" asp-for="Description"></label>
+                            <textarea class="form-control" asp-for="Description" rows="4" placeholder="Кратко описание за екипа (по желание)"></textarea>
+                            <span asp-validation-for="Description"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-4">
+            <div class="card-s">
+                <div class="card-s__head"><h2>Цена и параметри</h2></div>
+                <div class="card-s__body">
+                    <div class="mb-3">
+                        <label class="form-label" asp-for="UnitPrice"></label>
+                        <input class="form-control" asp-for="UnitPrice" type="number" step="0.01" min="0" />
+                        <span asp-validation-for="UnitPrice"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" asp-for="MinStockLevel"></label>
+                        <input class="form-control" asp-for="MinStockLevel" type="number" min="0" />
+                        <div class="form-hint">Най-малкото количество, което трябва да се поддържа.</div>
+                        <span asp-validation-for="MinStockLevel"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" asp-for="WeightKg"></label>
+                        <input class="form-control" asp-for="WeightKg" type="number" step="0.001" min="0" />
+                        <span asp-validation-for="WeightKg"></span>
+                    </div>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" asp-for="IsActive" role="switch" />
+                        <label class="form-check-label" asp-for="IsActive"></label>
+                    </div>
+                </div>
+                <div class="card-s__foot d-flex gap-2 justify-content-end">
+                    <a class="btn-s btn-s--ghost" asp-action="@(isNew ? "Index" : "Details")" asp-route-id="@Model.Id">Отказ</a>
+                    <button class="btn-s btn-s--primary" type="submit">@Ui.Icon("check") @(isNew ? "Създай" : "Запази")</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
