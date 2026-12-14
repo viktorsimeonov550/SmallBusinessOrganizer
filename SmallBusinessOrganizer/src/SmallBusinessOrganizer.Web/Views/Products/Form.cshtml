@@ -77,7 +77,7 @@
                     </div>
                 </div>
                 <div class="card-s__foot d-flex gap-2 justify-content-end">
-                    <a class="btn-s btn-s--ghost" asp-action="Index">Отказ</a>
+                    <a class="btn-s btn-s--ghost" asp-action="@(isNew ? "Index" : "Details")" asp-route-id="@Model.Id">Отказ</a>
                     <button class="btn-s btn-s--primary" type="submit">@Ui.Icon("check") @(isNew ? "Създай" : "Запази")</button>
                 </div>
             </div>

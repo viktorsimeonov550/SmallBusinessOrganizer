@@ -30,6 +30,12 @@ public class ProductsController : AppController
             Categories = await CategoryOptionsAsync(categoryId)
         });
 
+    public async Task<IActionResult> Details(int id)
+    {
+        var product = await _products.GetAsync(id);
+        return product == null ? NotFound() : View(product);
+    }
+
     [Authorize(Policy = Policies.CatalogEdit)]
     public async Task<IActionResult> Create()
         => View("Form", new ProductFormViewModel { Categories = await CategoryOptionsAsync(null) });
@@ -44,7 +50,7 @@ public class ProductsController : AppController
             if (result.Succeeded)
             {
                 Success($"Артикулът „{model.Name}“ е добавен.");
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(Details), new { id = result.Value });
             }
             ModelState.AddModelError(string.Empty, result.Error!);
         }
@@ -75,7 +81,7 @@ public class ProductsController : AppController
             if (result.Succeeded)
             {
                 Success("Промените са запазени.");
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(Details), new { id });
             }
             ModelState.AddModelError(string.Empty, result.Error!);
         }

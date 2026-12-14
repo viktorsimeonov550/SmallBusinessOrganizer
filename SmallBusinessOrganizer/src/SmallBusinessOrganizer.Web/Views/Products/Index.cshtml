@@ -54,7 +54,7 @@
                                 <div class="d-flex align-items-center gap-3">
                                     <span class="product-thumb" style="--c:@p.CategoryColor">@Ui.Short(p.Sku)</span>
                                     <div>
-                                        <div class="cell-main">@p.Name</div>
+                                        <a class="cell-main" asp-action="Details" asp-route-id="@p.Id">@p.Name</a>
                                         <div class="cell-sub mono">@p.Sku</div>
                                     </div>
                                 </div>
