@@ -8,6 +8,10 @@
         <h1>Артикули</h1>
         <p>@Model.Items.Count артикула</p>
     </div>
+    @if (User.CanEditCatalog())
+    {
+        <div class="page-head__actions"><a class="btn-s btn-s--primary" asp-action="Create">@Ui.Icon("plus") Нов артикул</a></div>
+    }
 </div>
 
 <div class="filters">
@@ -40,7 +44,7 @@
         <div class="table-wrap">
             <table class="table-s">
                 <thead>
-                    <tr><th>Артикул</th><th>Категория</th><th class="num">Цена</th><th class="num">Мин. количество</th><th>Статус</th></tr>
+                    <tr><th>Артикул</th><th>Категория</th><th class="num">Цена</th><th class="num">Мин. количество</th><th>Статус</th><th></th></tr>
                 </thead>
                 <tbody>
                     @foreach (var p in Model.Items)
@@ -59,6 +63,12 @@
                             <td class="num">@Ui.Money(p.UnitPrice)</td>
                             <td class="num">@p.MinStockLevel @p.Unit</td>
                             <td>@(p.IsActive ? Ui.Badge("Активен", "green") : Ui.Badge("Неактивен", "gray"))</td>
+                            <td class="text-end">
+                                @if (User.CanEditCatalog())
+                                {
+                                    <a class="btn-s btn-s--sm btn-s--ghost btn-s--icon" asp-action="Edit" asp-route-id="@p.Id" title="Редакция">@Ui.Icon("edit")</a>
+                                }
+                            </td>
                         </tr>
                     }
                 </tbody>
