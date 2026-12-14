@@ -19,6 +19,7 @@ public interface IProductService
     Task<Product?> GetAsync(int id);
     Task<ServiceResult<int>> CreateAsync(ProductInput input);
     Task<ServiceResult> UpdateAsync(int id, ProductInput input);
+    Task<ServiceResult> DeleteAsync(int id);
 }
 
 public class ProductService : IProductService
@@ -67,6 +68,24 @@ public class ProductService : IProductService
         if (!check.Succeeded) return check;
 
         Apply(product, input);
+        await _db.SaveChangesAsync();
+        return ServiceResult.Ok();
+    }
+
+    public async Task<ServiceResult> DeleteAsync(int id)
+    {
+        var product = await _db.Products.FirstOrDefaultAsync(p => p.Id == id);
+        if (product == null) return ServiceResult.Fail("Артикулът не е намерен.");
+
+        var used = await _db.StockMovements.AnyAsync(m => m.ProductId == id)
+                   || await _db.SalesOrderItems.AnyAsync(i => i.ProductId == id)
+                   || await _db.PurchaseOrderItems.AnyAsync(i => i.ProductId == id);
+        if (used)
+            return ServiceResult.Fail("Артикулът има движения или поръчки и не може да се изтрие. Можете да го деактивирате.");
+
+        var levels = await _db.StockLevels.Where(l => l.ProductId == id).ToListAsync();
+        _db.StockLevels.RemoveRange(levels);
+        _db.Products.Remove(product);
         await _db.SaveChangesAsync();
         return ServiceResult.Ok();
     }

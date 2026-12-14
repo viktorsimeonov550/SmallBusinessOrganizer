@@ -42,6 +42,14 @@
                     <p class="mb-0 text-muted">@p.Description</p>
                 }
             </div>
+            @if (User.CanEditCatalog())
+            {
+                <div class="card-s__foot text-end">
+                    <form asp-action="Delete" asp-route-id="@p.Id" method="post" data-confirm="Да изтрием ли артикула „@p.Name“? Това е възможно само ако не се използва.">
+                        <button class="btn-s btn-s--sm btn-s--danger" type="submit">@Ui.Icon("trash") Изтрий</button>
+                    </form>
+                </div>
+            }
         </div>
     </div>
 </div>

@@ -90,6 +90,20 @@ public class ProductsController : AppController
         return View("Form", model);
     }
 
+    [HttpPost]
+    [Authorize(Policy = Policies.CatalogEdit)]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var result = await _products.DeleteAsync(id);
+        if (result.Succeeded)
+        {
+            Success("Артикулът е изтрит.");
+            return RedirectToAction(nameof(Index));
+        }
+        Failure(result.Error!);
+        return RedirectToAction(nameof(Details), new { id });
+    }
+
     private async Task<IEnumerable<SelectListItem>> CategoryOptionsAsync(int? selected)
         => (await _categories.Query().OrderBy(c => c.Name).ToListAsync())
             .Select(c => new SelectListItem(c.Name, c.Id.ToString(), c.Id == selected));
