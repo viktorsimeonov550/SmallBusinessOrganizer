@@ -81,3 +81,22 @@ public class ProductFormViewModel
 
     public IEnumerable<SelectListItem> Categories { get; set; } = Enumerable.Empty<SelectListItem>();
 }
+
+public class WarehouseFormViewModel
+{
+    public int? Id { get; set; }
+
+    [Required(ErrorMessage = "Името е задължително.")]
+    [StringLength(80, MinimumLength = 2, ErrorMessage = "Името трябва да е между {2} и {1} символа.")]
+    [Display(Name = "Име")]
+    public string Name { get; set; } = string.Empty;
+
+    [Required(ErrorMessage = "Градът е задължителен.")]
+    [StringLength(60, ErrorMessage = "Градът е до {1} символа.")]
+    [Display(Name = "Град")]
+    public string City { get; set; } = string.Empty;
+
+    [StringLength(200, ErrorMessage = "Адресът е до {1} символа.")]
+    [Display(Name = "Адрес")]
+    public string? Address { get; set; }
+}
