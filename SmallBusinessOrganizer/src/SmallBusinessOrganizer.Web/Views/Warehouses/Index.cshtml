@@ -1,0 +1,76 @@
+@model List<SmallBusinessOrganizer.Data.Entities.Warehouse>
+@{
+    ViewData["Title"] = "Складове";
+}
+<div class="page-head">
+    <div>
+        <div class="crumbs"><a asp-controller="Home" asp-action="Index">Начало</a> @Ui.Icon("chevron") Склад</div>
+        <h1>Складове</h1>
+        <p>@Model.Count склада · @Model.Sum(w => w.Locations.Count) локации</p>
+    </div>
+    @if (User.CanEditCatalog())
+    {
+        <div class="page-head__actions"><a class="btn-s btn-s--primary" asp-action="Create">@Ui.Icon("plus") Нов склад</a></div>
+    }
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="card-s"><div class="empty"><div class="empty__art">@Ui.Icon("warehouse")</div><h3>Още няма складове</h3><p>Създайте първия склад, за да добавите в него локации.</p></div></div>
+}
+
+@foreach (var (w, idx) in Model.Select((w, i) => (w, i)))
+{
+    <div class="card-s mb-3 reveal" style="--i:@idx">
+        <div class="card-s__head">
+            <div class="d-flex align-items-center gap-3">
+                <span class="stat__icon tone-brand">@Ui.Icon("warehouse")</span>
+                <div>
+                    <h2>@w.Name</h2>
+                    <p>@Ui.Icon("pin") @w.City@(string.IsNullOrEmpty(w.Address) ? "" : ", " + w.Address)</p>
+                </div>
+            </div>
+            <div class="d-flex gap-2 align-items-center">
+                @if (User.CanEditCatalog())
+                {
+                    <a class="btn-s btn-s--sm btn-s--icon" asp-action="Edit" asp-route-id="@w.Id" title="Редакция">@Ui.Icon("edit")</a>
+                    <form asp-action="Delete" asp-route-id="@w.Id" method="post" data-confirm="Да изтрием ли склада „@w.Name“?">
+                        <button class="btn-s btn-s--sm btn-s--icon btn-s--danger" type="submit" title="Изтрий">@Ui.Icon("trash")</button>
+                    </form>
+                }
+            </div>
+        </div>
+        <div class="card-s__body">
+            @if (w.Locations.Count == 0)
+            {
+                <p class="text-muted small mb-0">Няма локации. Добавете първата по-долу.</p>
+            }
+            <div class="locations">
+                @foreach (var l in w.Locations.OrderBy(l => l.Code))
+                {
+                    <div class="loc">
+                        <div class="loc__code">@l.Code</div>
+                        <div class="loc__qty">@(string.IsNullOrEmpty(l.Description) ? "—" : l.Description)</div>
+                        @if (User.CanEditCatalog())
+                        {
+                            <form class="loc__del" asp-action="DeleteLocation" asp-route-id="@l.Id" method="post" data-confirm="Да изтрием ли локация @l.Code?">
+                                <button class="btn-s btn-s--sm btn-s--ghost btn-s--icon" type="submit" title="Изтрий">@Ui.Icon("x")</button>
+                            </form>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+        @if (User.CanEditCatalog())
+        {
+            <div class="card-s__foot">
+                <form asp-action="AddLocation" method="post" class="d-flex gap-2 flex-wrap align-items-center">
+                    <input type="hidden" name="WarehouseId" value="@w.Id" />
+                    <input class="form-control mono text-uppercase" name="Code" placeholder="Код, напр. SOF-C01" aria-label="Код на локацията" style="max-width:200px" required maxlength="20" />
+                    <input class="form-control" name="Description" placeholder="Описание (по желание)" aria-label="Описание" style="max-width:300px" maxlength="200" />
+                    <button class="btn-s" type="submit">@Ui.Icon("plus") Добави локация</button>
+                </form>
+            </div>
+        }
+    </div>
+}

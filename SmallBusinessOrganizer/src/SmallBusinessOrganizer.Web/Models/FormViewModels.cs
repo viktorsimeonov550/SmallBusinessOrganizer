@@ -100,3 +100,18 @@ public class WarehouseFormViewModel
     [Display(Name = "Адрес")]
     public string? Address { get; set; }
 }
+
+public class LocationFormViewModel
+{
+    public int WarehouseId { get; set; }
+
+    [Required(ErrorMessage = "Кодът на локацията е задължителен.")]
+    [StringLength(20, ErrorMessage = "Кодът е до {1} символа.")]
+    [RegularExpression(@"^[A-Za-z0-9\-]+$", ErrorMessage = "Кодът може да съдържа само латински букви, цифри и „-“.")]
+    [Display(Name = "Код")]
+    public string Code { get; set; } = string.Empty;
+
+    [StringLength(200)]
+    [Display(Name = "Описание")]
+    public string? Description { get; set; }
+}

@@ -40,6 +40,7 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.SlidingExpiration = true;
     options.LoginPath = "/Account/Login";
     options.LogoutPath = "/Account/Logout";
+    options.AccessDeniedPath = "/Error/403";
 });
 
 builder.Services.AddAuthorization(options =>
@@ -51,11 +52,11 @@ var app = builder.Build();
 
 await DataSeeder.SeedAsync(app.Services, app.Configuration, app.Logger);
 
-// Configure the HTTP request pipeline.
+// Custom error pages in every environment (404, 403, 500).
+app.UseExceptionHandler("/Error/500");
+app.UseStatusCodePagesWithReExecute("/Error/{0}");
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 

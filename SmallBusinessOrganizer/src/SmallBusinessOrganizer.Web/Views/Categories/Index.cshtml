@@ -6,7 +6,7 @@
     <div>
         <div class="crumbs"><a asp-controller="Home" asp-action="Index">Начало</a> @Ui.Icon("chevron") Каталог</div>
         <h1>Категории</h1>
-        <p>@Model.Count категории · @Model.Sum(c => c.Products) артикула</p>
+        <p><span data-count="@Model.Count">@Model.Count</span> категории · <span data-count="@Model.Sum(c => c.Products)">@Model.Sum(c => c.Products)</span> артикула</p>
     </div>
     @if (User.CanEditCatalog())
     {
@@ -18,7 +18,7 @@
 {
     <div class="card-s"><div class="empty"><div class="empty__art">@Ui.Icon("tag")</div><h3>Още няма категории</h3><p>Създайте първата категория, за да подредите каталога.</p></div></div>
 }
-<div class="row g-3">
+<div class="row g-3" data-stagger>
     @foreach (var c in Model)
     {
         <div class="col-sm-6 col-xl-4">

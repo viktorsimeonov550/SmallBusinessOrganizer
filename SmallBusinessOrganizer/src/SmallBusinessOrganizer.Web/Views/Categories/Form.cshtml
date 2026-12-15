@@ -13,7 +13,7 @@
 </div>
 <div class="row">
     <div class="col-lg-7 col-xl-6">
-        <form class="card-s" asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@Model.Id" method="post" novalidate>
+        <form class="card-s reveal" asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@Model.Id" method="post" novalidate>
             <div class="card-s__body">
                 <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
                 <div class="mb-4">
