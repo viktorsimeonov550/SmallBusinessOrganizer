@@ -1,0 +1,42 @@
+@model WarehouseFormViewModel
+@{
+    var isNew = Model.Id == null;
+    ViewData["Title"] = isNew ? "Нов склад" : "Редакция на склад";
+}
+<div class="page-head">
+    <div>
+        <div class="crumbs"><a asp-action="Index">Складове</a> @Ui.Icon("chevron") @(isNew ? "Нов" : Model.Name)</div>
+        <h1>@ViewData["Title"]</h1>
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-8 col-xl-6">
+        <form class="card-s" asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@Model.Id" method="post" novalidate>
+            <div class="card-s__body">
+                <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+                <div class="mb-3">
+                    <label class="form-label" asp-for="Name"></label>
+                    <input class="form-control" asp-for="Name" placeholder="напр. Склад Варна" autofocus />
+                    <span asp-validation-for="Name"></span>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-5">
+                        <label class="form-label" asp-for="City"></label>
+                        <input class="form-control" asp-for="City" />
+                        <span asp-validation-for="City"></span>
+                    </div>
+                    <div class="col-md-7">
+                        <label class="form-label" asp-for="Address"></label>
+                        <input class="form-control" asp-for="Address" />
+                        <span asp-validation-for="Address"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="card-s__foot d-flex gap-2 justify-content-end">
+                <a class="btn-s btn-s--ghost" asp-action="Index">Отказ</a>
+                <button class="btn-s btn-s--primary" type="submit">@Ui.Icon("check") @(isNew ? "Създай" : "Запази")</button>
+            </div>
+        </form>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

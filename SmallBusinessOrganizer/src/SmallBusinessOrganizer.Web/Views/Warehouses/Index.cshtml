@@ -1,0 +1,45 @@
+@model List<SmallBusinessOrganizer.Data.Entities.Warehouse>
+@{
+    ViewData["Title"] = "Складове";
+}
+<div class="page-head">
+    <div>
+        <div class="crumbs"><a asp-controller="Home" asp-action="Index">Начало</a> @Ui.Icon("chevron") Склад</div>
+        <h1>Складове</h1>
+        <p>@Model.Count склада · @Model.Sum(w => w.Locations.Count) локации</p>
+    </div>
+    @if (User.CanEditCatalog())
+    {
+        <div class="page-head__actions"><a class="btn-s btn-s--primary" asp-action="Create">@Ui.Icon("plus") Нов склад</a></div>
+    }
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="card-s"><div class="empty"><div class="empty__art">@Ui.Icon("warehouse")</div><h3>Още няма складове</h3><p>Създайте първия склад, за да добавите в него локации.</p></div></div>
+}
+
+@foreach (var w in Model)
+{
+    <div class="card-s mb-3">
+        <div class="card-s__head">
+            <div class="d-flex align-items-center gap-3">
+                <span class="stat__icon tone-brand">@Ui.Icon("warehouse")</span>
+                <div>
+                    <h2>@w.Name</h2>
+                    <p>@Ui.Icon("pin") @w.City@(string.IsNullOrEmpty(w.Address) ? "" : ", " + w.Address)</p>
+                </div>
+            </div>
+            <div class="d-flex gap-2 align-items-center">
+                <span class="text-muted small me-2">@w.Locations.Count локации</span>
+                @if (User.CanEditCatalog())
+                {
+                    <a class="btn-s btn-s--sm btn-s--icon" asp-action="Edit" asp-route-id="@w.Id" title="Редакция">@Ui.Icon("edit")</a>
+                    <form asp-action="Delete" asp-route-id="@w.Id" method="post" data-confirm="Да изтрием ли склада „@w.Name“?">
+                        <button class="btn-s btn-s--sm btn-s--icon btn-s--danger" type="submit" title="Изтрий">@Ui.Icon("trash")</button>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+}
