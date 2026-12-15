@@ -1,0 +1,16 @@
+@model ErrorPageViewModel
+@{
+    ViewData["Title"] = Model.Title;
+}
+<div class="error-page">
+    <div>
+        <div class="lost-box"><div class="lost-box__body"></div><div class="lost-box__lid"></div><div class="lost-box__q">?</div></div>
+        <div class="error-page__code">@Model.Code</div>
+        <h1>@Model.Title</h1>
+        <p>@Model.Message</p>
+        <div class="d-flex gap-2 justify-content-center flex-wrap">
+            <a class="btn-s btn-s--primary" href="/">@Ui.Icon("home") Към началото</a>
+            <a class="btn-s" href="javascript:history.back()">@Ui.Icon("arrow-left") Назад</a>
+        </div>
+    </div>
+</div>

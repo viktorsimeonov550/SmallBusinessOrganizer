@@ -455,3 +455,16 @@ textarea.form-control { height: auto; min-height: 96px; padding-top: 10px; }
 .loc__qty { font-size: 12.5px; color: var(--muted); }
 .loc__del { position: absolute; top: 6px; right: 6px; opacity: 0; transition: opacity .2s; }
 .loc:hover .loc__del { opacity: 1; }
+
+/* ---------- Error pages ---------- */
+.error-page { min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 24px; }
+.error-page__code { font-size: clamp(110px, 18vw, 200px); font-weight: 900; letter-spacing: -.06em; line-height: 1; background: linear-gradient(120deg, var(--brand-dark), var(--brand-2), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; animation: code-in 1s var(--ease-spring) both; }
+@keyframes code-in { from { opacity: 0; transform: scale(.6) rotate(-6deg); } }
+.error-page h1 { font-size: 28px; }
+.error-page p { color: var(--muted); max-width: 460px; margin: 0 auto 26px; }
+.lost-box { position: relative; width: 120px; height: 100px; margin: 0 auto 10px; animation: lost 3s ease-in-out infinite; }
+.lost-box__body { position: absolute; inset: 20px 0 0; border-radius: 10px; background: linear-gradient(160deg, #fdba74, #ea580c); box-shadow: inset 0 -10px 0 rgba(0, 0, 0, .1); }
+.lost-box__lid { position: absolute; left: -6px; right: -6px; top: 8px; height: 22px; border-radius: 8px; background: linear-gradient(#fed7aa, #fb923c); transform-origin: left bottom; animation: lid 3s ease-in-out infinite; }
+.lost-box__q { position: absolute; left: 0; right: 0; top: 40px; text-align: center; font-size: 36px; font-weight: 900; color: #fff; }
+@keyframes lost { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-14px) rotate(3deg); } }
+@keyframes lid { 0%, 60%, 100% { transform: rotate(0); } 75% { transform: rotate(-24deg); } }
