@@ -6,7 +6,7 @@
     <div>
         <div class="crumbs"><a asp-controller="Home" asp-action="Index">Начало</a> @Ui.Icon("chevron") Каталог</div>
         <h1>Артикули</h1>
-        <p>@Model.Items.Count артикула</p>
+        <p><span data-count="@Model.Items.Count">@Model.Items.Count</span> артикула</p>
     </div>
     @if (User.CanEditCatalog())
     {
@@ -29,7 +29,7 @@
     </form>
 </div>
 
-<div class="card-s">
+<div class="card-s reveal">
     @if (Model.Items.Count == 0)
     {
         <div class="empty">
@@ -42,7 +42,7 @@
     else
     {
         <div class="table-wrap">
-            <table class="table-s">
+            <table class="table-s" data-rows>
                 <thead>
                     <tr><th>Артикул</th><th>Категория</th><th class="num">Цена</th><th class="num">Мин. количество</th><th>Статус</th><th></th></tr>
                 </thead>

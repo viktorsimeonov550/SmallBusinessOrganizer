@@ -14,7 +14,7 @@
 <form asp-action="@(isNew ? "Create" : "Edit")" asp-route-id="@Model.Id" method="post" novalidate>
     <div class="row g-3">
         <div class="col-xl-8">
-            <div class="card-s">
+            <div class="card-s reveal">
                 <div class="card-s__head"><h2>Основни данни</h2></div>
                 <div class="card-s__body">
                     <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
@@ -52,7 +52,7 @@
             </div>
         </div>
         <div class="col-xl-4">
-            <div class="card-s">
+            <div class="card-s reveal" style="--i:1">
                 <div class="card-s__head"><h2>Цена и параметри</h2></div>
                 <div class="card-s__body">
                     <div class="mb-3">

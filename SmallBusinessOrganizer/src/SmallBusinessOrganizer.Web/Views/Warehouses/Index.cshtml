@@ -19,9 +19,9 @@
     <div class="card-s"><div class="empty"><div class="empty__art">@Ui.Icon("warehouse")</div><h3>Още няма складове</h3><p>Създайте първия склад, за да добавите в него локации.</p></div></div>
 }
 
-@foreach (var w in Model)
+@foreach (var (w, idx) in Model.Select((w, i) => (w, i)))
 {
-    <div class="card-s mb-3">
+    <div class="card-s mb-3 reveal" style="--i:@idx">
         <div class="card-s__head">
             <div class="d-flex align-items-center gap-3">
                 <span class="stat__icon tone-brand">@Ui.Icon("warehouse")</span>

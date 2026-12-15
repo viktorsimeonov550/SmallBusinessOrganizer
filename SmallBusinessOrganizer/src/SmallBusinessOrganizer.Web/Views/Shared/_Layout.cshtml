@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
+    <div class="nav-progress"></div>
     @if (User.Identity?.IsAuthenticated != true)
     {
         <main class="container py-5">
@@ -68,7 +69,7 @@
                     </div>
                 </header>
 
-                <main class="content">
+                <main class="content page-enter">
                     @RenderBody()
                 </main>
             </div>
