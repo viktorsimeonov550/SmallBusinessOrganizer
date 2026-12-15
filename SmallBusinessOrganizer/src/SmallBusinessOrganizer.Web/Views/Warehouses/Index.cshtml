@@ -31,7 +31,6 @@
                 </div>
             </div>
             <div class="d-flex gap-2 align-items-center">
-                <span class="text-muted small me-2">@w.Locations.Count локации</span>
                 @if (User.CanEditCatalog())
                 {
                     <a class="btn-s btn-s--sm btn-s--icon" asp-action="Edit" asp-route-id="@w.Id" title="Редакция">@Ui.Icon("edit")</a>
@@ -41,5 +40,37 @@
                 }
             </div>
         </div>
+        <div class="card-s__body">
+            @if (w.Locations.Count == 0)
+            {
+                <p class="text-muted small mb-0">Няма локации. Добавете първата по-долу.</p>
+            }
+            <div class="locations">
+                @foreach (var l in w.Locations.OrderBy(l => l.Code))
+                {
+                    <div class="loc">
+                        <div class="loc__code">@l.Code</div>
+                        <div class="loc__qty">@(string.IsNullOrEmpty(l.Description) ? "—" : l.Description)</div>
+                        @if (User.CanEditCatalog())
+                        {
+                            <form class="loc__del" asp-action="DeleteLocation" asp-route-id="@l.Id" method="post" data-confirm="Да изтрием ли локация @l.Code?">
+                                <button class="btn-s btn-s--sm btn-s--ghost btn-s--icon" type="submit" title="Изтрий">@Ui.Icon("x")</button>
+                            </form>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+        @if (User.CanEditCatalog())
+        {
+            <div class="card-s__foot">
+                <form asp-action="AddLocation" method="post" class="d-flex gap-2 flex-wrap align-items-center">
+                    <input type="hidden" name="WarehouseId" value="@w.Id" />
+                    <input class="form-control mono text-uppercase" name="Code" placeholder="Код, напр. SOF-C01" aria-label="Код на локацията" style="max-width:200px" required maxlength="20" />
+                    <input class="form-control" name="Description" placeholder="Описание (по желание)" aria-label="Описание" style="max-width:300px" maxlength="200" />
+                    <button class="btn-s" type="submit">@Ui.Icon("plus") Добави локация</button>
+                </form>
+            </div>
+        }
     </div>
 }
