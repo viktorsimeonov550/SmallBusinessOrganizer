@@ -1,8 +1,187 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@using Microsoft.EntityFrameworkCore
+@inject SmallBusinessOrganizer.Data.ApplicationDbContext Db
+@{
+    ViewData["Title"] = "Склад и каталог на едно място";
+    ViewData["HideNav"] = true;
+    ViewData["BodyClass"] = "landing";
+    Layout = "_PublicLayout";
+    var products = await Db.Products.CountAsync();
+    var categories = await Db.Categories.CountAsync();
+    var warehouses = await Db.Warehouses.CountAsync();
+    var locations = await Db.Locations.CountAsync();
+    var codes = await Db.Locations.OrderBy(l => l.Code).Select(l => l.Code).Take(6).ToListAsync();
+
+    var pages = new[]
+    {
+        (Name: "Начало", Url: "/", Photo: "start"),
+        (Name: "Артикули", Url: "/Products", Photo: "katalog"),
+        (Name: "Категории", Url: "/Categories", Photo: "katalog"),
+        (Name: "Складове", Url: "/Warehouses", Photo: "sklad"),
+        (Name: "Вход", Url: "/Account/Login", Photo: "vhod"),
+    };
+    var slides = new[]
+    {
+        (Img: "hero-1", Kicker: "Склад · Каталог · Локации", Title: "Всичко<br/>на мястото си.", Warehouse: "Централен склад", Location: "SOF-A01"),
+        (Img: "hero-2", Kicker: "Артикули и категории", Title: "Всеки артикул<br/>с код и цена.", Warehouse: "Централен склад", Location: "SOF-B02"),
+        (Img: "hero-3", Kicker: "Складове и рафтове", Title: "Рафт след рафт,<br/>без догадки.", Warehouse: "Склад Пловдив", Location: "PLV-A01"),
+    };
+
+    var floors = new[]
+    {
+        (Id: "start", Name: "Начало", Tone: "dark"),
+        (Id: "katalog", Name: "Каталог", Tone: "light"),
+        (Id: "sklad", Name: "Склад", Tone: "dark"),
+        (Id: "vhod", Name: "Вход", Tone: "light"),
+    };
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+@section Head {
+    <link rel="stylesheet" href="~/css/landing.css" asp-append-version="true" />
+}
+
+<header class="lx-head">
+    <a class="lx-logo" href="/" aria-label="Колетия — начало">
+        <span class="lx-logo__mark" aria-hidden="true"><i></i><i></i></span>
+        <span class="lx-logo__word">Колетия</span>
+    </a>
+    <div class="lx-head__right">
+        <a class="lx-pill" asp-controller="Account" asp-action="Login">Вход</a>
+        <button class="lx-burger" type="button" data-menu-open aria-expanded="false" aria-controls="lxMenu">
+            <span>Меню</span><i aria-hidden="true"></i>
+        </button>
+    </div>
+</header>
+
+<nav class="lx-rail" aria-label="Етажи">
+    <ol>
+        @for (var i = 0; i < floors.Length; i++)
+        {
+            <li><a href="#@floors[i].Id" data-floor-link="@floors[i].Id"><b>@((i + 1).ToString("00"))</b><span>@floors[i].Name</span></a></li>
+        }
+    </ol>
+</nav>
+
+<div class="lx-menu" id="lxMenu" aria-hidden="true">
+    <div class="lx-menu__shade" data-menu-close></div>
+    <aside class="lx-menu__panel" role="dialog" aria-modal="true" aria-label="Меню">
+        <div class="lx-menu__photo" aria-hidden="true">
+            @foreach (var f in floors)
+            {
+                <span class="ph ph--@f.Id" data-menu-photo="@f.Id"></span>
+            }
+        </div>
+        <div class="lx-menu__body">
+            <button class="lx-menu__close" type="button" data-menu-close aria-label="Затвори менюто">@Ui.Icon("x")</button>
+            <ol class="lx-menu__list">
+                @for (var i = 0; i < pages.Length; i++)
+                {
+                    <li style="--i:@i"><a href="@pages[i].Url" data-menu-item="@pages[i].Photo" class="@(i == 0 ? "is-current" : "")" aria-current="@(i == 0 ? "page" : null)"><small>@((i + 1).ToString("00"))</small>@pages[i].Name</a></li>
+                }
+            </ol>
+            <div class="lx-menu__foot">
+                <span>Колетия ООД · Пловдив</span>
+                <span>склад · каталог</span>
+            </div>
+        </div>
+    </aside>
 </div>
+
+
+<main class="lx">
+    <section class="floor floor--dark lx-hero" id="start" data-floor="start" data-tone="dark">
+        <div class="lx-slides" data-slider data-interval="6500">
+            @for (var i = 0; i < slides.Length; i++)
+            {
+                var s = slides[i];
+                <article class="lx-slide @(i == 0 ? "is-on" : "")" data-slide aria-hidden="@(i == 0 ? "false" : "true")">
+                    <div class="lx-slide__img ph ph--@s.Img"></div>
+                    <div class="lx-slide__text">
+                        <p class="lx-kicker">@s.Kicker</p>
+                        <h1>@Html.Raw(s.Title)</h1>
+                    </div>
+                    <dl class="waybill">
+                        <div class="waybill__top"><span>Складов етикет</span><b class="mono">KL-@(2611 + i * 37)-0@(i + 1)</b></div>
+                        <div><dt>Склад</dt><dd>@s.Warehouse</dd></div>
+                        <div><dt>Локация</dt><dd class="mono">@s.Location</dd></div>
+                        <div><dt>Лист</dt><dd class="mono">0@(i + 1) / 0@(slides.Length)</dd></div>
+                        <div class="waybill__code" aria-hidden="true"></div>
+                    </dl>
+                </article>
+            }
+            <div class="lx-slides__ui">
+                <div class="lx-slides__bars">
+                    @for (var i = 0; i < slides.Length; i++)
+                    {
+                        <button type="button" data-goto="@i" aria-label="Слайд @(i + 1)"><i></i></button>
+                    }
+                </div>
+                <div class="lx-slides__arrows">
+                    <button type="button" data-prev aria-label="Предишен слайд">@Ui.Icon("arrow-left")</button>
+                    <button type="button" data-next aria-label="Следващ слайд">@Ui.Icon("arrow-right")</button>
+                </div>
+            </div>
+        </div>
+        <div class="lx-hero__cta fx" style="--d:4">
+            <p>Колетия събира каталога и складовете на малкия бизнес в една спокойна система.</p>
+            <div>
+                <a class="lx-btn lx-btn--tape" asp-controller="Account" asp-action="Login">Влез в системата @Ui.Icon("arrow-right")</a>
+            </div>
+        </div>
+        <a class="lx-scroll" href="#katalog" aria-label="Към следващия етаж"><span></span></a>
+    </section>
+
+    <section class="floor floor--light lx-split" id="katalog" data-floor="katalog" data-tone="light">
+        <div class="lx-split__text">
+            <p class="lx-label fx"><b>02</b><i></i>Каталог</p>
+            <h2 class="fx" style="--d:1">Всеки артикул с код, категория и цена.</h2>
+            <p class="fx" style="--d:2">Подредете артикулите по категории, търсете по име или код и задайте минималното количество, при което е време за нова доставка. Кодовете са уникални, така че нищо не се дублира.</p>
+            <div class="lx-measure fx" style="--d:3">
+                <div><b data-count="@products">0</b><span>артикула</span></div>
+                <div><b data-count="@categories">0</b><span>категории</span></div>
+            </div>
+        </div>
+        <div class="lx-split__media fx fx--cut" style="--d:1">
+            <div class="ph ph--katalog"></div>
+            <div class="lx-tag"><span class="mono">Категория</span> Електроника</div>
+        </div>
+    </section>
+
+    <section class="floor floor--dark lx-split lx-split--rev" id="sklad" data-floor="sklad" data-tone="dark">
+        <div class="lx-split__text">
+            <p class="lx-label fx"><b>03</b><i></i>Склад</p>
+            <h2 class="fx" style="--d:1">Складове и рафтове с точен адрес.</h2>
+            <p class="fx" style="--d:2">Опишете всеки склад с град и адрес и добавете рафтовете му с уникален код. Така винаги знаете къде да търсите стоката.</p>
+            <ul class="lx-chips fx" style="--d:3">
+                @foreach (var code in codes)
+                {
+                    <li>@code</li>
+                }
+            </ul>
+            <div class="lx-measure fx" style="--d:4">
+                <div><b data-count="@warehouses">0</b><span>склада</span></div>
+                <div><b data-count="@locations">0</b><span>локации</span></div>
+            </div>
+        </div>
+        <div class="lx-split__media fx fx--cut" style="--d:1">
+            <div class="ph ph--warehouse"></div>
+        </div>
+    </section>
+
+    <section class="floor floor--light lx-end" id="vhod" data-floor="vhod" data-tone="light">
+        <div class="lx-end__mark" aria-hidden="true">Колетия</div>
+        <div class="lx-end__inner">
+            <p class="lx-label fx"><b>04</b><i></i>Вход</p>
+            <h2 class="fx" style="--d:1">Подредете склада още днес.</h2>
+            <a class="lx-btn lx-btn--tape fx" style="--d:2" asp-controller="Account" asp-action="Login">Вход в системата @Ui.Icon("arrow-right")</a>
+        </div>
+        <footer class="lx-foot">
+            <div><b>Колетия ООД</b><span>Пловдив, ул. „Иван Вазов“ 12</span></div>
+            <div><span>@Ui.Icon("mail") hello@koletia.bg</span><span>@Ui.Icon("phone") 032 600 600</span></div>
+            <div><span>© @DateTime.Now.Year Колетия</span><span>Дипломен проект · ASP.NET Core</span></div>
+        </footer>
+    </section>
+</main>
+
+@section Scripts {
+    <script src="~/js/landing.js" asp-append-version="true"></script>
+}

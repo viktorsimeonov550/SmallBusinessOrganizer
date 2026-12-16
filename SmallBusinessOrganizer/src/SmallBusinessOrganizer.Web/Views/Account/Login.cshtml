@@ -1,10 +1,11 @@
 @model LoginViewModel
 @{
     ViewData["Title"] = "Вход";
+    Layout = "_PublicLayout";
 }
 
-<div class="row justify-content-center">
-    <div class="col-sm-8 col-md-6 col-lg-4">
+<div class="pub-login">
+    <div class="card-s card-s__body pub-login__card">
         <h1 class="h3 mb-3">Вход</h1>
         <p class="text-muted">Влезте с имейла и паролата си.</p>
 
@@ -25,7 +26,7 @@
                 <input class="form-check-input" asp-for="RememberMe" />
                 <label class="form-check-label" asp-for="RememberMe"></label>
             </div>
-            <button class="btn btn-primary w-100" type="submit">Вход</button>
+            <button class="btn-s btn-s--primary w-100" type="submit">Вход</button>
         </form>
     </div>
 </div>

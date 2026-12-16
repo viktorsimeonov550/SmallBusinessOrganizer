@@ -909,3 +909,24 @@ textarea.form-control { height: auto; min-height: 96px; padding-top: 10px; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ==== Public pages ==== */
+.public { background: #fff; min-height: 100vh; overflow-x: hidden; }
+.public-nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 1000; display: flex; align-items: center; gap: 24px;
+  padding: 14px clamp(20px, 5vw, 64px); background: rgba(255, 255, 255, .88); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line-2);
+}
+.public-nav .brand { padding: 0; color: var(--ink); }
+.public-nav .brand:hover { color: var(--ink); }
+.public-nav .brand__tag { color: var(--muted); }
+.public-nav__links { display: flex; gap: 26px; margin-left: 24px; }
+.public-nav__links a { color: var(--ink-3); font-weight: 500; font-size: 14.5px; position: relative; }
+.public-nav__links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--brand); transform: scaleX(0); transition: transform .3s var(--ease); }
+.public-nav__links a:hover { color: var(--ink); }
+.public-nav__links a:hover::after { transform: scaleX(1); }
+.public-nav__right { margin-left: auto; display: flex; gap: 10px; }
+
+.pub-login { min-height: 100vh; display: grid; place-items: center; padding: 110px 20px 40px; background: var(--bg); }
+.pub-login__card { width: min(420px, 100%); padding: 28px; }
+/* ==== /Public pages ==== */
