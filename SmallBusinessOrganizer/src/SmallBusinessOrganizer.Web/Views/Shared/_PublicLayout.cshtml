@@ -1,0 +1,45 @@
+@{
+    var onLogin = ViewContext.RouteData.Values["controller"]?.ToString() == "Account";
+}
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · Колетия</title>
+    <meta name="description" content="Уеб система за управление на складови наличности и каталог за малък бизнес." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%23f97316'/><path d='M19 9l-7-4-7 4 7 4 7-4zM5 9v6l7 4 7-4V9' fill='none' stroke='white' stroke-width='1.8'/></svg>" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="public">
+    <div class="nav-progress"></div>
+    <header class="public-nav">
+        <a class="brand" href="/">
+            <span class="brand__logo">@Ui.Icon("box")</span>
+            <span>
+                <span class="brand__name d-block">Колетия</span>
+                <span class="brand__tag">склад · каталог</span>
+            </span>
+        </a>
+        <nav class="public-nav__links">
+            <a href="/#features">Възможности</a>
+            <a href="/#how">Как работи</a>
+        </nav>
+        <div class="public-nav__right">
+            @if (!onLogin)
+            {
+                <a class="btn-s btn-s--dark" asp-controller="Account" asp-action="Login">Вход @Ui.Icon("arrow-right")</a>
+            }
+        </div>
+    </header>
+
+    @RenderBody()
+
+    <partial name="_Toasts" />
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

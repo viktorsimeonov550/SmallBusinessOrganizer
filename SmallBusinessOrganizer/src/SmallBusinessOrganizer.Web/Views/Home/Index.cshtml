@@ -1,8 +1,61 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@using Microsoft.EntityFrameworkCore
+@inject SmallBusinessOrganizer.Data.ApplicationDbContext Db
+@{
+    ViewData["Title"] = "Склад и каталог на едно място";
+    Layout = "_PublicLayout";
+    var products = await Db.Products.CountAsync();
+    var categories = await Db.Categories.CountAsync();
+    var locations = await Db.Locations.CountAsync();
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="pub-hero" id="start">
+    <div class="pub-hero__text">
+        <p class="pub-eyebrow">@Ui.Icon("sparkles") Дипломен проект</p>
+        <h1>Всичко на мястото си: артикули, категории и складове.</h1>
+        <p class="pub-lead">Колетия събира каталога и складовете на малкия бизнес в една спокойна система. Влезте с профила си и подредете склада.</p>
+        <div class="pub-hero__cta">
+            <a class="btn-s btn-s--primary" asp-controller="Account" asp-action="Login">Вход в системата @Ui.Icon("arrow-right")</a>
+            <a class="btn-s" href="#features">Научете повече</a>
+        </div>
+    </div>
+    <div class="pub-hero__stats">
+        <div class="pub-stat"><b data-count="@products">0</b><span>артикула</span></div>
+        <div class="pub-stat"><b data-count="@categories">0</b><span>категории</span></div>
+        <div class="pub-stat"><b data-count="@locations">0</b><span>локации</span></div>
+    </div>
+</section>
+
+<section class="pub-section" id="features">
+    <h2>Какво може системата</h2>
+    <div class="pub-grid">
+        <article class="card-s card-s__body">
+            <span class="stat__icon tone-brand">@Ui.Icon("box")</span>
+            <h3>Артикули</h3>
+            <p>Код, име, категория, цена и минимално количество. Търсене по име или код и филтър по категория.</p>
+        </article>
+        <article class="card-s card-s__body">
+            <span class="stat__icon tone-brand">@Ui.Icon("tag")</span>
+            <h3>Категории</h3>
+            <p>Артикулите се групират по цветни категории, които не могат да се изтрият, докато са в употреба.</p>
+        </article>
+        <article class="card-s card-s__body">
+            <span class="stat__icon tone-brand">@Ui.Icon("warehouse")</span>
+            <h3>Складове и локации</h3>
+            <p>Всеки склад има рафтове с уникален код, например SOF-A01, за да се знае точно къде стои стоката.</p>
+        </article>
+    </div>
+</section>
+
+<section class="pub-section pub-section--soft" id="how">
+    <h2>Как работи</h2>
+    <ol class="pub-steps">
+        <li><b>1</b><span>Създавате категории за стоката си.</span></li>
+        <li><b>2</b><span>Добавяте артикули с код, цена и минимално количество.</span></li>
+        <li><b>3</b><span>Описвате складовете и техните локации.</span></li>
+    </ol>
+</section>
+
+<footer class="pub-foot">
+    <span>© @DateTime.Now.Year Колетия</span>
+    <span>Дипломен проект · ASP.NET Core</span>
+</footer>
