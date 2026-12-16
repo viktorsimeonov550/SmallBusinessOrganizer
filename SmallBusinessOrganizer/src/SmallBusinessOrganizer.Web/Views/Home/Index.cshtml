@@ -2,60 +2,117 @@
 @inject SmallBusinessOrganizer.Data.ApplicationDbContext Db
 @{
     ViewData["Title"] = "Склад и каталог на едно място";
+    ViewData["HideNav"] = true;
+    ViewData["BodyClass"] = "landing";
     Layout = "_PublicLayout";
     var products = await Db.Products.CountAsync();
     var categories = await Db.Categories.CountAsync();
+    var warehouses = await Db.Warehouses.CountAsync();
     var locations = await Db.Locations.CountAsync();
+    var codes = await Db.Locations.OrderBy(l => l.Code).Select(l => l.Code).Take(6).ToListAsync();
+
+    var floors = new[]
+    {
+        (Id: "start", Name: "Начало", Tone: "dark"),
+        (Id: "katalog", Name: "Каталог", Tone: "light"),
+        (Id: "sklad", Name: "Склад", Tone: "dark"),
+        (Id: "vhod", Name: "Вход", Tone: "light"),
+    };
 }
 
-<section class="pub-hero" id="start">
-    <div class="pub-hero__text">
-        <p class="pub-eyebrow">@Ui.Icon("sparkles") Дипломен проект</p>
-        <h1>Всичко на мястото си: артикули, категории и складове.</h1>
-        <p class="pub-lead">Колетия събира каталога и складовете на малкия бизнес в една спокойна система. Влезте с профила си и подредете склада.</p>
-        <div class="pub-hero__cta">
-            <a class="btn-s btn-s--primary" asp-controller="Account" asp-action="Login">Вход в системата @Ui.Icon("arrow-right")</a>
-            <a class="btn-s" href="#features">Научете повече</a>
-        </div>
-    </div>
-    <div class="pub-hero__stats">
-        <div class="pub-stat"><b data-count="@products">0</b><span>артикула</span></div>
-        <div class="pub-stat"><b data-count="@categories">0</b><span>категории</span></div>
-        <div class="pub-stat"><b data-count="@locations">0</b><span>локации</span></div>
-    </div>
-</section>
+@section Head {
+    <link rel="stylesheet" href="~/css/landing.css" asp-append-version="true" />
+}
 
-<section class="pub-section" id="features">
-    <h2>Какво може системата</h2>
-    <div class="pub-grid">
-        <article class="card-s card-s__body">
-            <span class="stat__icon tone-brand">@Ui.Icon("box")</span>
-            <h3>Артикули</h3>
-            <p>Код, име, категория, цена и минимално количество. Търсене по име или код и филтър по категория.</p>
-        </article>
-        <article class="card-s card-s__body">
-            <span class="stat__icon tone-brand">@Ui.Icon("tag")</span>
-            <h3>Категории</h3>
-            <p>Артикулите се групират по цветни категории, които не могат да се изтрият, докато са в употреба.</p>
-        </article>
-        <article class="card-s card-s__body">
-            <span class="stat__icon tone-brand">@Ui.Icon("warehouse")</span>
-            <h3>Складове и локации</h3>
-            <p>Всеки склад има рафтове с уникален код, например SOF-A01, за да се знае точно къде стои стоката.</p>
-        </article>
-    </div>
-</section>
+<header class="lx-head">
+    <a class="lx-logo" href="/" aria-label="Колетия — начало">
+        <span class="lx-logo__mark" aria-hidden="true"><i></i><i></i></span>
+        <span class="lx-logo__word">Колетия</span>
+    </a>
+    <div class="lx-head__right">
+        <a class="lx-pill" asp-controller="Account" asp-action="Login">Вход</a>
 
-<section class="pub-section pub-section--soft" id="how">
-    <h2>Как работи</h2>
-    <ol class="pub-steps">
-        <li><b>1</b><span>Създавате категории за стоката си.</span></li>
-        <li><b>2</b><span>Добавяте артикули с код, цена и минимално количество.</span></li>
-        <li><b>3</b><span>Описвате складовете и техните локации.</span></li>
+    </div>
+</header>
+
+<nav class="lx-rail" aria-label="Етажи">
+    <ol>
+        @for (var i = 0; i < floors.Length; i++)
+        {
+            <li><a href="#@floors[i].Id" data-floor-link="@floors[i].Id"><b>@((i + 1).ToString("00"))</b><span>@floors[i].Name</span></a></li>
+        }
     </ol>
-</section>
+</nav>
 
-<footer class="pub-foot">
-    <span>© @DateTime.Now.Year Колетия</span>
-    <span>Дипломен проект · ASP.NET Core</span>
-</footer>
+
+<main class="lx">
+    <section class="floor floor--dark lx-hero" id="start" data-floor="start" data-tone="dark">
+        <div class="lx-hero__bg ph ph--start"></div>
+        <div class="lx-hero__text">
+            <p class="lx-kicker fx">Склад · Каталог · Локации</p>
+            <h1 class="fx" style="--d:1">Всичко<br/>на мястото си.</h1>
+        </div>
+        <div class="lx-hero__cta fx" style="--d:4">
+            <p>Колетия събира каталога и складовете на малкия бизнес в една спокойна система.</p>
+            <div>
+                <a class="lx-btn lx-btn--tape" asp-controller="Account" asp-action="Login">Влез в системата @Ui.Icon("arrow-right")</a>
+            </div>
+        </div>
+        <a class="lx-scroll" href="#katalog" aria-label="Към следващия етаж"><span></span></a>
+    </section>
+
+    <section class="floor floor--light lx-split" id="katalog" data-floor="katalog" data-tone="light">
+        <div class="lx-split__text">
+            <p class="lx-label fx"><b>02</b><i></i>Каталог</p>
+            <h2 class="fx" style="--d:1">Всеки артикул с код, категория и цена.</h2>
+            <p class="fx" style="--d:2">Подредете артикулите по категории, търсете по име или код и задайте минималното количество, при което е време за нова доставка. Кодовете са уникални, така че нищо не се дублира.</p>
+            <div class="lx-measure fx" style="--d:3">
+                <div><b data-count="@products">0</b><span>артикула</span></div>
+                <div><b data-count="@categories">0</b><span>категории</span></div>
+            </div>
+        </div>
+        <div class="lx-split__media fx fx--cut" style="--d:1">
+            <div class="ph ph--katalog"></div>
+            <div class="lx-tag"><span class="mono">Категория</span> Електроника</div>
+        </div>
+    </section>
+
+    <section class="floor floor--dark lx-split lx-split--rev" id="sklad" data-floor="sklad" data-tone="dark">
+        <div class="lx-split__text">
+            <p class="lx-label fx"><b>03</b><i></i>Склад</p>
+            <h2 class="fx" style="--d:1">Складове и рафтове с точен адрес.</h2>
+            <p class="fx" style="--d:2">Опишете всеки склад с град и адрес и добавете рафтовете му с уникален код. Така винаги знаете къде да търсите стоката.</p>
+            <ul class="lx-chips fx" style="--d:3">
+                @foreach (var code in codes)
+                {
+                    <li>@code</li>
+                }
+            </ul>
+            <div class="lx-measure fx" style="--d:4">
+                <div><b data-count="@warehouses">0</b><span>склада</span></div>
+                <div><b data-count="@locations">0</b><span>локации</span></div>
+            </div>
+        </div>
+        <div class="lx-split__media fx fx--cut" style="--d:1">
+            <div class="ph ph--warehouse"></div>
+        </div>
+    </section>
+
+    <section class="floor floor--light lx-end" id="vhod" data-floor="vhod" data-tone="light">
+        <div class="lx-end__mark" aria-hidden="true">Колетия</div>
+        <div class="lx-end__inner">
+            <p class="lx-label fx"><b>04</b><i></i>Вход</p>
+            <h2 class="fx" style="--d:1">Подредете склада още днес.</h2>
+            <a class="lx-btn lx-btn--tape fx" style="--d:2" asp-controller="Account" asp-action="Login">Вход в системата @Ui.Icon("arrow-right")</a>
+        </div>
+        <footer class="lx-foot">
+            <div><b>Колетия ООД</b><span>Пловдив, ул. „Иван Вазов“ 12</span></div>
+            <div><span>@Ui.Icon("mail") hello@koletia.bg</span><span>@Ui.Icon("phone") 032 600 600</span></div>
+            <div><span>© @DateTime.Now.Year Колетия</span><span>Дипломен проект · ASP.NET Core</span></div>
+        </footer>
+    </section>
+</main>
+
+@section Scripts {
+    <script src="~/js/landing.js" asp-append-version="true"></script>
+}
