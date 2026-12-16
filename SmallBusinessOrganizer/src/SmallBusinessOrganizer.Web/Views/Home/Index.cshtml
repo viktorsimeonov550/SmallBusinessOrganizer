@@ -11,6 +11,21 @@
     var locations = await Db.Locations.CountAsync();
     var codes = await Db.Locations.OrderBy(l => l.Code).Select(l => l.Code).Take(6).ToListAsync();
 
+    var pages = new[]
+    {
+        (Name: "Начало", Url: "/", Photo: "start"),
+        (Name: "Артикули", Url: "/Products", Photo: "katalog"),
+        (Name: "Категории", Url: "/Categories", Photo: "katalog"),
+        (Name: "Складове", Url: "/Warehouses", Photo: "sklad"),
+        (Name: "Вход", Url: "/Account/Login", Photo: "vhod"),
+    };
+    var slides = new[]
+    {
+        (Img: "hero-1", Kicker: "Склад · Каталог · Локации", Title: "Всичко<br/>на мястото си.", Warehouse: "Централен склад", Location: "SOF-A01"),
+        (Img: "hero-2", Kicker: "Артикули и категории", Title: "Всеки артикул<br/>с код и цена.", Warehouse: "Централен склад", Location: "SOF-B02"),
+        (Img: "hero-3", Kicker: "Складове и рафтове", Title: "Рафт след рафт,<br/>без догадки.", Warehouse: "Склад Пловдив", Location: "PLV-A01"),
+    };
+
     var floors = new[]
     {
         (Id: "start", Name: "Начало", Tone: "dark"),
@@ -31,7 +46,9 @@
     </a>
     <div class="lx-head__right">
         <a class="lx-pill" asp-controller="Account" asp-action="Login">Вход</a>
-
+        <button class="lx-burger" type="button" data-menu-open aria-expanded="false" aria-controls="lxMenu">
+            <span>Меню</span><i aria-hidden="true"></i>
+        </button>
     </div>
 </header>
 
@@ -44,13 +61,65 @@
     </ol>
 </nav>
 
+<div class="lx-menu" id="lxMenu" aria-hidden="true">
+    <div class="lx-menu__shade" data-menu-close></div>
+    <aside class="lx-menu__panel" role="dialog" aria-modal="true" aria-label="Меню">
+        <div class="lx-menu__photo" aria-hidden="true">
+            @foreach (var f in floors)
+            {
+                <span class="ph ph--@f.Id" data-menu-photo="@f.Id"></span>
+            }
+        </div>
+        <div class="lx-menu__body">
+            <button class="lx-menu__close" type="button" data-menu-close aria-label="Затвори менюто">@Ui.Icon("x")</button>
+            <ol class="lx-menu__list">
+                @for (var i = 0; i < pages.Length; i++)
+                {
+                    <li style="--i:@i"><a href="@pages[i].Url" data-menu-item="@pages[i].Photo" class="@(i == 0 ? "is-current" : "")" aria-current="@(i == 0 ? "page" : null)"><small>@((i + 1).ToString("00"))</small>@pages[i].Name</a></li>
+                }
+            </ol>
+            <div class="lx-menu__foot">
+                <span>Колетия ООД · Пловдив</span>
+                <span>склад · каталог</span>
+            </div>
+        </div>
+    </aside>
+</div>
+
 
 <main class="lx">
     <section class="floor floor--dark lx-hero" id="start" data-floor="start" data-tone="dark">
-        <div class="lx-hero__bg ph ph--start"></div>
-        <div class="lx-hero__text">
-            <p class="lx-kicker fx">Склад · Каталог · Локации</p>
-            <h1 class="fx" style="--d:1">Всичко<br/>на мястото си.</h1>
+        <div class="lx-slides" data-slider data-interval="6500">
+            @for (var i = 0; i < slides.Length; i++)
+            {
+                var s = slides[i];
+                <article class="lx-slide @(i == 0 ? "is-on" : "")" data-slide aria-hidden="@(i == 0 ? "false" : "true")">
+                    <div class="lx-slide__img ph ph--@s.Img"></div>
+                    <div class="lx-slide__text">
+                        <p class="lx-kicker">@s.Kicker</p>
+                        <h1>@Html.Raw(s.Title)</h1>
+                    </div>
+                    <dl class="waybill">
+                        <div class="waybill__top"><span>Складов етикет</span><b class="mono">KL-@(2611 + i * 37)-0@(i + 1)</b></div>
+                        <div><dt>Склад</dt><dd>@s.Warehouse</dd></div>
+                        <div><dt>Локация</dt><dd class="mono">@s.Location</dd></div>
+                        <div><dt>Лист</dt><dd class="mono">0@(i + 1) / 0@(slides.Length)</dd></div>
+                        <div class="waybill__code" aria-hidden="true"></div>
+                    </dl>
+                </article>
+            }
+            <div class="lx-slides__ui">
+                <div class="lx-slides__bars">
+                    @for (var i = 0; i < slides.Length; i++)
+                    {
+                        <button type="button" data-goto="@i" aria-label="Слайд @(i + 1)"><i></i></button>
+                    }
+                </div>
+                <div class="lx-slides__arrows">
+                    <button type="button" data-prev aria-label="Предишен слайд">@Ui.Icon("arrow-left")</button>
+                    <button type="button" data-next aria-label="Следващ слайд">@Ui.Icon("arrow-right")</button>
+                </div>
+            </div>
         </div>
         <div class="lx-hero__cta fx" style="--d:4">
             <p>Колетия събира каталога и складовете на малкия бизнес в една спокойна система.</p>
