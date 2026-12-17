@@ -221,6 +221,20 @@ body.menu-open { overflow: hidden; }
 .lx-foot b { color: var(--night); }
 .lx-foot span { display: inline-flex; align-items: center; gap: 8px; }
 
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  :root:has(body.landing) { scroll-snap-type: y proximity; }
+  .lx-rail, .lx-link { display: none; }
+  .lx-split { grid-template-columns: 1fr; }
+  .lx-split__media { min-height: 60vh; order: -1; }
+  .lx-split__text, .lx-split--rev .lx-split__text, .lx-end__inner { padding: 70px 24px 60px; }
+  .lx-slide__text, .lx-hero__cta, .lx-slides__ui { left: 24px; }
+  .lx-slide__text { top: 38%; }
+  .waybill { display: none; }
+  .lx-menu__panel { grid-template-columns: 1fr; }
+  .lx-menu__photo { display: none; }
+  .lx-foot { grid-template-columns: 1fr; padding-inline: 24px; }
+}
 @media (prefers-reduced-motion: reduce) {
   :root:has(body.landing) { scroll-behavior: auto; }
   body.landing *, body.landing *::before, body.landing *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; transition-delay: 0s !important; }
