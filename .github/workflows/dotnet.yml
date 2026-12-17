@@ -1,0 +1,22 @@
+name: Build and test
+
+on:
+  push:
+    branches: [main, Etap-2]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore
+        run: dotnet restore SmallBusinessOrganizer/SmallBusinessOrganizer.slnx
+      - name: Build
+        run: dotnet build SmallBusinessOrganizer/SmallBusinessOrganizer.slnx --no-restore --configuration Release
+      - name: Test
+        run: dotnet test SmallBusinessOrganizer/SmallBusinessOrganizer.slnx --no-build --configuration Release
