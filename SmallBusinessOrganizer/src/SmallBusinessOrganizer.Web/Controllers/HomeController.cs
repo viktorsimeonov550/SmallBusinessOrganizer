@@ -13,9 +13,4 @@ public class HomeController : Controller
             return RedirectToAction("Index", "Products");
         return View();
     }
-
-    public IActionResult Privacy()
-    {
-        return View();
-    }
 }
